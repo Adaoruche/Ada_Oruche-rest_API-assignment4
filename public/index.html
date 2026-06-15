@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rest API Assignment</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+
+  <div class="bg-layer" id="bgLayer"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <main class="page">
+    <header>
+      <p class="wordmark">Skyline Weather</p>
+    </header>
+
+    <section class="selector-wrap">
+      <label class="selector-label" for="citySelect">Choose a location</label>
+      <select class="city-select" id="citySelect">
+        <option value="">— Select a city —</option>
+        <option value="Toronto">Toronto, Canada</option>
+        <option value="Tokyo">Tokyo, Japan</option>
+        <option value="New York">New York, USA</option>
+        <option value="London">London, UK</option>
+      </select>
+      <span class="select-arrow" aria-hidden="true">▾</span>
+    </section>
+
+    <!-- Main layout grid -->
+    <div class="weather-grid" id="weatherGrid">
+
+      <!-- Left sidebar -->
+      <aside class="sidebar sidebar-left">
+
+        <!-- Sunrise / Sunset -->
+        <section class="panel sun-panel" id="sunPanel">
+          <h2 class="panel-title">Sun</h2>
+          <div class="sun-times">
+            <div class="sun-time">
+              <span class="sun-icon">🌅</span>
+              <span class="sun-label">Sunrise</span>
+              <span class="sun-value" id="sunriseVal">—</span>
+            </div>
+            <div class="sun-time">
+              <span class="sun-icon">🌇</span>
+              <span class="sun-label">Sunset</span>
+              <span class="sun-value" id="sunsetVal">—</span>
+            </div>
+          </div>
+          <div class="sun-bar-wrap">
+            <div class="sun-bar">
+              <div class="sun-bar-fill" id="sunBarFill"></div>
+              <div class="sun-dot" id="sunDot"></div>
+            </div>
+            <div class="sun-bar-labels">
+              <span id="sunriseLabel">—</span>
+              <span id="sunsetLabel">—</span>
+            </div>
+          </div>
+          <p class="sun-status" id="sunStatus">—</p>
+        </section>
+
+        <!-- Precipitation -->
+        <section class="panel precip-panel" id="precipPanel">
+          <h2 class="panel-title">Precipitation</h2>
+          <div class="precip-value-wrap">
+            <span class="precip-value" id="precipVal">—</span>
+            <span class="precip-unit">mm</span>
+          </div>
+          <div class="precip-bar-wrap">
+            <div class="precip-bar">
+              <div class="precip-bar-fill" id="precipBarFill"></div>
+            </div>
+            <div class="precip-bar-labels">
+              <span>0</span>
+              <span>50mm</span>
+            </div>
+          </div>
+          <p class="precip-desc" id="precipDesc">—</p>
+        </section>
+
+      </aside>
+
+      <!-- Centre card -->
+      <article class="card" id="weatherCard">
+        <header class="card-header">
+          <h1 class="card-city" id="cardCity">—</h1>
+          <p class="card-country" id="cardCountry"></p>
+        </header>
+
+        <figure class="card-icon-wrap">
+          <img id="cardIcon" src="" alt="weather icon" />
+        </figure>
+
+        <section class="card-temp-wrap">
+          <p class="card-temp" id="cardTemp">—<sup>°C</sup></p>
+          <p class="card-condition" id="cardCondition">—</p>
+        </section>
+
+        <footer class="card-details">
+          <ul class="detail-list">
+            <li class="detail-item">
+              <span class="detail-label">Feels Like</span>
+              <span class="detail-value" id="detailFeels">—</span>
+              <span class="detail-unit">°C</span>
+            </li>
+            <li class="detail-item">
+              <span class="detail-label">Humidity</span>
+              <span class="detail-value" id="detailHumidity">—</span>
+              <span class="detail-unit">%</span>
+            </li>
+            <li class="detail-item">
+              <span class="detail-label">Wind</span>
+              <span class="detail-value" id="detailWind">—</span>
+              <span class="detail-unit">km/h</span>
+            </li>
+          </ul>
+        </footer>
+      </article>
+
+      <!-- Right sidebar -->
+      <aside class="sidebar sidebar-right">
+
+        <!-- Air Quality -->
+        <section class="panel aqi-panel" id="aqiPanel">
+          <h2 class="panel-title">Air Quality</h2>
+          <div class="aqi-score-wrap">
+            <span class="aqi-score" id="aqiScore">—</span>
+            <span class="aqi-label" id="aqiLabel">—</span>
+          </div>
+          <div class="aqi-bar-wrap">
+            <div class="aqi-bar">
+              <div class="aqi-segment seg-1"></div>
+              <div class="aqi-segment seg-2"></div>
+              <div class="aqi-segment seg-3"></div>
+              <div class="aqi-segment seg-4"></div>
+              <div class="aqi-segment seg-5"></div>
+              <div class="aqi-segment seg-6"></div>
+              <div class="aqi-needle" id="aqiNeedle"></div>
+            </div>
+            <div class="aqi-bar-labels">
+              <span>Good</span>
+              <span>Hazardous</span>
+            </div>
+          </div>
+          <ul class="aqi-details">
+            <li><span class="aqi-detail-label">PM2.5</span><span class="aqi-detail-val" id="pm25">—</span></li>
+            <li><span class="aqi-detail-label">PM10</span><span class="aqi-detail-val" id="pm10">—</span></li>
+            <li><span class="aqi-detail-label">O₃</span><span class="aqi-detail-val" id="o3">—</span></li>
+            <li><span class="aqi-detail-label">NO₂</span><span class="aqi-detail-val" id="no2">—</span></li>
+          </ul>
+        </section>
+
+        <!-- UV Index -->
+        <section class="panel uv-panel" id="uvPanel">
+          <h2 class="panel-title">UV Index</h2>
+          <div class="uv-score-wrap">
+            <span class="uv-score" id="uvScore">—</span>
+            <span class="uv-label" id="uvLabel">—</span>
+          </div>
+          <div class="uv-bar-wrap">
+            <div class="uv-bar">
+              <div class="uv-bar-fill" id="uvBarFill"></div>
+            </div>
+            <div class="uv-bar-labels">
+              <span>0</span>
+              <span>11+</span>
+            </div>
+          </div>
+        </section>
+
+      </aside>
+    </div>
+
+    <p class="status-msg" id="statusMsg">Select a city to see current weather.</p>
+  </main>
+
+  <script src="./assets/js/script.js"></script>
+</body>
+</html>
